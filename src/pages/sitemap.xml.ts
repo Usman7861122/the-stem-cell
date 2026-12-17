@@ -2,9 +2,10 @@ import type { APIRoute } from 'astro';
 import { site, locations } from '../data/content';
 import { treatments } from '../data/treatments';
 import { miracleDevices } from '../data/miracle';
+import { posts } from '../data/blog';
 
 // Lists every public page. Add new static pages to `staticPaths`.
-const staticPaths = ['/', '/about/', '/locations/', '/contact/', '/rebuilding-brains/', '/miracle-medical-spa/', '/financing/'];
+const staticPaths = ['/', '/about/', '/locations/', '/contact/', '/rebuilding-brains/', '/miracle-medical-spa/', '/financing/', '/blog/'];
 
 export const GET: APIRoute = () => {
   const paths = [
@@ -12,6 +13,7 @@ export const GET: APIRoute = () => {
       ...staticPaths,
       ...treatments.map((t) => `/${t.slug}/`),
       ...miracleDevices.map((t) => t.href),
+      ...posts.map((x) => `/blog/${x.slug}/`),
       ...locations.map((l) => `/locations/${l.id}/`),
     ]),
   ];

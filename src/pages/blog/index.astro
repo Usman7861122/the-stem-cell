@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/layout/Footer.astro';
+import { getPhotos, type Photo } from '../../lib/images';
+import { site } from '../../data/content';
+import { posts, formatDate } from '../../data/blog';
+import Header from '../../islands/interactive/Header';
+import Contact from '../../islands/interactive/Contact';
+
+const p = (await getPhotos()) as unknown as Record<string, Photo>;
+const url = new URL('/blog/', site.url).href;
+const title = 'Blog: Stem Cell & Regenerative Care in Sarasota, FL';
+const description =
+  'Plain-English articles on stem cell therapy and regenerative care from our Sarasota and Venice, FL clinics. Learn what to expect before you book.';
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', site.url).href },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: url },
+  ],
+};
+const blog = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `${site.name} Blog`,
+  url,
+  blogPost: posts.map((x) => ({
+    '@type': 'BlogPosting',
+    headline: x.title,
+    url: new URL(`/blog/${x.slug}/`, site.url).href,
+    datePublished: x.date,
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} extraJsonLd={[breadcrumbs, blog]}>
+  <Header client:load logo={p.logo} logoLight={p.logoLight} />
+  <main id="main">
+    <section data-dark class="relative overflow-hidden bg-ink pb-12 pt-28 text-ivory lg:pb-16 lg:pt-32">
+      <div class="container-x relative">
+        <nav aria-label="Breadcrumb" class="mb-6 text-sm text-mist">
+          <a href="/" class="underline-offset-4 hover:text-gold hover:underline">Home</a>
+          <span aria-hidden> / </span>
+          <span aria-current="page" class="font-semibold text-ivory">Blog</span>
+        </nav>
+        <p class="eyebrow eyebrow-dark">Learn · Sarasota · Venice</p>
+        <h1 class="h-section mt-5 max-w-3xl">The Stem Cell Institute <em class="text-gold">Blog</em></h1>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
+          Clear, honest answers about stem cell therapy and regenerative care, written in plain English by our physician-led team.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad bg-ivory text-ink">
+      <div class="container-x">
+        <ul class="grid gap-8 md:grid-cols-2">
+          {
+            posts.map((x) => {
+              const img = p[x.photo];
+              return (
+                <li class="overflow-hidden rounded-2xl bg-sand transition-shadow hover:shadow-lg">
+                  <a href={`/blog/${x.slug}/`} class="block">
+                    <img
+                      src={img.src}
+                      srcset={img.srcSet}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      width={img.width}
+                      height={img.height}
+                      alt={img.alt}
+                      loading="lazy"
+                      decoding="async"
+                      class="aspect-[16/10] w-full object-cover"
+                    />
+                    <div class="p-8">
+                      <p class="text-sm font-semibold uppercase tracking-wide text-gold-deep">
+                        {x.category} · {formatDate(x.date)}
+                      </p>
+                      <h2 class="mt-3 font-serif text-3xl leading-tight">{x.title}</h2>
+                      <p class="mt-3 text-slate">{x.excerpt}</p>
+                      <span class="mt-5 inline-block font-semibold text-gold-deep">Read the article →</span>
+                    </div>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+        <p class="mt-12 max-w-2xl text-sm text-slate">
+          These articles are for general information and are not medical advice. Treatment is directed by a licensed physician after an
+          evaluation. Results vary and are not guaranteed.
+        </p>
+      </div>
+    </section>
+
+    <Contact client:visible photo={p.reception} />
+  </main>
+  <Footer />
+</BaseLayout>
