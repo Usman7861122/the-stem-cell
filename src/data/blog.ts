@@ -20,7 +20,7 @@ export type Post = {
   readTime: string;
   category: string;
   /** Key in getPhotos() used for the cover image. */
-  photo: 'consultation' | 'ultrasound' | 'building' | 'hormoneActive' | 'doctorPortrait';
+  photo: 'blogSarasota' | 'blogVenice' | 'consultation' | 'ultrasound' | 'building' | 'hormoneActive' | 'doctorPortrait';
   /** Clinic this post is about (links to its page). */
   clinicId: 'sarasota' | 'venice';
   keyPoints: string[];
@@ -40,7 +40,7 @@ const rawPosts: Post[] = [
     date: '2026-12-17',
     readTime: '6 min read',
     category: 'Stem Cell Therapy',
-    photo: 'consultation',
+    photo: 'blogSarasota',
     clinicId: 'sarasota',
     keyPoints: [
       'Stem cell therapy is a regenerative approach that aims to support the body’s own healing.',
@@ -152,7 +152,7 @@ const rawPosts: Post[] = [
     date: '2026-12-17',
     readTime: '6 min read',
     category: 'Stem Cell Therapy',
-    photo: 'ultrasound',
+    photo: 'blogVenice',
     clinicId: 'venice',
     keyPoints: [
       'Stem cell therapy aims to support the body’s own repair of tissue such as joints and tendons.',

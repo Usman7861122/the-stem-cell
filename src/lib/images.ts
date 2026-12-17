@@ -22,6 +22,8 @@ import hormoneLab from '../assets/images/hormone-lab.jpg';
 import hormoneActive from '../assets/images/hormone-active.jpg';
 import hormoneLocal from '../assets/images/hormone-local.jpg';
 import building from '../assets/images/building.jpg';
+import blogSarasota from '../assets/images/blog-sarasota-exam.jpg';
+import blogVenice from '../assets/images/blog-venice-beach-walk.jpg';
 
 export type Photo = {
   src: string;
@@ -50,7 +52,7 @@ async function make(meta: ImageMetadata, alt: string, maxWidth = 2400): Promise<
 
 export async function getPhotos() {
   const [
-    p_banner, p_logo, p_logoL, p_doctor, p_consult, p_spine, p_team, p_ultra, p_foot, p_recep, p_build, p_bm, p_bsd, p_bsr, p_bmd, p_bf, p_bg, p_hh, p_hl, p_ha, p_hlo,
+    p_banner, p_logo, p_logoL, p_doctor, p_consult, p_spine, p_team, p_ultra, p_foot, p_recep, p_build, p_bm, p_bsd, p_bsr, p_bmd, p_bf, p_bg, p_hh, p_hl, p_ha, p_hlo, p_blogS, p_blogV,
   ] = await Promise.all([
     make(banner, 'Physician standing beside the glowing The Stem Cell Institute sign', 2100),
     make(logo, 'The Stem Cell Institute logo', 1200),
@@ -73,6 +75,8 @@ export async function getPhotos() {
     make(hormoneLab, 'Doctor showing a patient her results on a tablet', 2400),
     make(hormoneActive, 'Mature man and woman jogging together in a green park', 2400),
     make(hormoneLocal, 'Couple walking hand in hand along the shoreline', 2400),
+    make(blogSarasota, 'Female doctor kneeling beside a senior woman on a sofa to examine her knee', 2400),
+    make(blogVenice, 'Smiling senior couple holding hands and walking barefoot along a sunny beach', 2400),
   ]);
   return {
     banner: p_banner,
@@ -96,6 +100,8 @@ export async function getPhotos() {
     hormoneLab: p_hl,
     hormoneActive: p_ha,
     hormoneLocal: p_hlo,
+    blogSarasota: p_blogS,
+    blogVenice: p_blogV,
   };
 }
 
