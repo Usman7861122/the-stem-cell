@@ -20,9 +20,9 @@ export type Post = {
   readTime: string;
   category: string;
   /** Key in getPhotos() used for the cover image. */
-  photo: 'blogSarasota' | 'blogVenice' | 'consultation' | 'ultrasound' | 'building' | 'hormoneActive' | 'doctorPortrait';
-  /** Clinic this post is about (links to its page). */
-  clinicId: 'sarasota' | 'venice';
+  photo: 'blogSarasota' | 'blogVenice' | 'blogExosome' | 'consultation' | 'ultrasound' | 'building' | 'hormoneActive' | 'doctorPortrait';
+  /** Clinic this post is about. Leave out for posts that cover both clinics. */
+  clinicId?: 'sarasota' | 'venice'; // omit when the post covers both clinics
   keyPoints: string[];
   sections: PostSection[];
   faqs: { q: string; a: string }[];
@@ -255,9 +255,113 @@ const rawPosts: Post[] = [
       },
     ],
   },
+  {
+    slug: 'exosome-therapy-vs-stem-cell-therapy',
+    title: 'Exosome Therapy vs. Stem Cell Therapy: What Is the Difference?',
+    metaTitle: 'Exosome vs Stem Cell Therapy: The Difference Explained',
+    metaDescription:
+      'Exosome therapy and stem cell therapy are not the same. Learn the difference in plain English, plus what to ask before you book in Sarasota or Venice, FL.',
+    excerpt:
+      'Exosomes and stem cells often come up in the same conversation, but they are not the same thing. Here is a simple guide to the difference and the questions to ask.',
+    date: '2026-12-17',
+    readTime: '5 min read',
+    category: 'Exosome Therapy',
+    photo: 'blogExosome',
+    keyPoints: [
+      'Stem cells are living repair cells. Exosomes are tiny messenger packets that cells release.',
+      'Exosome therapy is newer, and the rules around it are still changing.',
+      'Neither one is right for everyone. Your physician decides after an exam.',
+      'Always ask what is used, where it comes from and what the FDA says about it.',
+    ],
+    sections: [
+      {
+        h: 'The short answer',
+        p: [
+          'Stem cells and exosomes are related, but they are different things. A stem cell is a living cell. An exosome is a tiny package that a cell releases. Think of a stem cell as a worker, and an exosome as a message that worker sends.',
+        ],
+      },
+      {
+        h: 'What are stem cells?',
+        p: [
+          'Stem cells are the body’s repair cells. They can turn into other kinds of cells and send signals that guide healing. <a href=\'/stem-cell-therapy/\'>Stem cell therapy</a> aims to support the natural healing of tissue such as joints, tendons and cartilage.',
+        ],
+      },
+      {
+        h: 'What are exosomes?',
+        p: [
+          'Exosomes are very small packets that cells release. They carry signals, such as proteins, from one cell to another. They are not cells, and they are not alive.',
+          'Researchers are interested in exosomes because these signals may play a part in how the body communicates and repairs itself. <a href=\'/exosome-therapy/\'>Exosome therapy</a> is built on that idea.',
+        ],
+      },
+      {
+        h: 'The main differences',
+        p: ['Here is a simple way to compare them:'],
+        listTitle: 'Side by side',
+        list: [
+          'What it is: stem cells are living cells; exosomes are tiny messenger packets.',
+          'What it aims to do: stem cell therapy aims to support repair in tissue; exosome therapy aims to pass along helpful signals.',
+          'How new it is: stem cell care has been studied for longer; exosome care is newer, with less research behind it.',
+          'Rules: both are regulated, and the rules depend on the product and how it is used.',
+        ],
+      },
+      {
+        h: 'What we know, and what we do not',
+        p: [
+          'Exosome therapy is a young field. Research is growing, but there is still much to learn. The FDA has said that it has not approved exosome products for use, so it is important to ask your provider to explain exactly what is used and why.',
+          'Be careful with any clinic that promises results. Results vary from person to person and are not guaranteed.',
+        ],
+      },
+      {
+        h: 'Which one might fit you?',
+        p: [
+          'There is no single best choice. It depends on your health, your goals and what is causing your problem. For some people, neither is the right answer, and another kind of care is better. Only an exam and a talk with a physician can tell.',
+          'At The Stem Cell Institute, your physician reviews your history, explains your options in plain words, and tells you honestly what may help and what may not.',
+        ],
+      },
+      {
+        h: 'Questions to ask before you book',
+        list: [
+          'What exactly will be used, and where does it come from?',
+          'What is its regulatory status with the FDA?',
+          'What research supports it for my problem?',
+          'What are the possible risks and side effects?',
+          'What results are realistic? What if it does not help?',
+          'What will the full plan cost, including follow-up?',
+        ],
+      },
+      {
+        h: 'See us in Sarasota or Venice',
+        p: [
+          'We have two clinics: 4071 Bee Ridge Rd., Suite #101 in <a href=\'/locations/sarasota/\'>Sarasota</a>, and 389 Commercial Ct in <a href=\'/locations/venice/\'>Venice</a>. Call (941) 371-7171 to book a consultation. You may also like our guides to <a href=\'/blog/stem-cell-therapy-sarasota-fl/\'>stem cell therapy in Sarasota</a> and <a href=\'/blog/stem-cell-therapy-venice-fl/\'>stem cell therapy in Venice</a>.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is exosome therapy the same as stem cell therapy?',
+        a: 'No. Stem cells are living cells. Exosomes are tiny packets of signals that cells release. They are different, although they are related.',
+      },
+      {
+        q: 'Is exosome therapy approved by the FDA?',
+        a: 'The FDA has said it has not approved exosome products for use. Your physician will explain what is used and what is known about it. Results vary and are not guaranteed.',
+      },
+      {
+        q: 'Which is better, exosomes or stem cells?',
+        a: 'Neither is better for everyone. The right choice depends on your health and your goals. Your physician will explain your options after an exam.',
+      },
+      {
+        q: 'Can I have both?',
+        a: 'Some people may talk with their physician about more than one option. Your physician will tell you what makes sense for you.',
+      },
+      {
+        q: 'How do I book a visit?',
+        a: 'Call (941) 371-7171 or send a request through the contact form. We will find a time at our Sarasota or Venice clinic.',
+      },
+    ],
+  },
 ];
 
-export const posts: Post[] = [...rawPosts].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+export const posts: Post[] = [...rawPosts].sort((a, b) => b.date.localeCompare(a.date));
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 export const formatDate = (iso: string) =>
   new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });

@@ -54,7 +54,7 @@ const blog = {
 
     <section class="section-pad bg-ivory text-ink">
       <div class="container-x">
-        <ul class="grid gap-8 md:grid-cols-2">
+        <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {
             posts.map((x) => {
               const img = p[x.photo];
@@ -64,7 +64,7 @@ const blog = {
                     <img
                       src={img.src}
                       srcset={img.srcSet}
-                      sizes="(min-width: 768px) 50vw, 100vw"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                       width={img.width}
                       height={img.height}
                       alt={img.alt}
@@ -76,7 +76,7 @@ const blog = {
                       <p class="text-sm font-semibold uppercase tracking-wide text-gold-deep">
                         {x.category} · {formatDate(x.date)}
                       </p>
-                      <h2 class="mt-3 font-serif text-3xl leading-tight">{x.title}</h2>
+                      <h2 class="mt-3 font-serif text-2xl leading-tight">{x.title}</h2>
                       <p class="mt-3 text-slate">{x.excerpt}</p>
                       <span class="mt-5 inline-block font-semibold text-gold-deep">Read the article →</span>
                     </div>

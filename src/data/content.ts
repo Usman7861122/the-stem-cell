@@ -45,7 +45,6 @@ export const nav: NavItem[] = [
       { label: 'Rebuilding Brains', href: '/rebuilding-brains/', desc: 'Our approach to memory and brain health' },
       { label: 'Our Approach', href: '/#path', desc: 'How we care for you, step by step' },
       { label: 'Gallery', href: '/#gallery', desc: 'A look inside our clinics' },
-      { label: 'Blog', href: '/blog/', desc: 'Plain-English guides to regenerative care' },
     ],
   },
   {
@@ -57,6 +56,7 @@ export const nav: NavItem[] = [
       { label: 'Venice Clinic', href: '/locations/venice/', desc: '389 Commercial Ct' },
     ],
   },
+  { label: 'Blog', href: '/blog/' },
   { label: 'Contact', href: '/contact/' },
 ];
 

@@ -14,7 +14,10 @@ const { slug } = Astro.params;
 const post = getPost(slug as string)!;
 const p = (await getPhotos()) as unknown as Record<string, Photo>;
 const img = p[post.photo];
-const clinic = locations.find((l) => l.id === post.clinicId)!;
+const clinic = post.clinicId ? locations.find((l) => l.id === post.clinicId) : undefined;
+const placeName = clinic ? clinic.city : 'Sarasota or Venice';
+const placeEyebrow = clinic ? `${clinic.name}, FL` : 'Sarasota & Venice, FL';
+const placeAddress = clinic ? clinic.full : locations.map((l) => l.full).join(' · ');
 const url = new URL(`/blog/${post.slug}/`, site.url).href;
 const others = posts.filter((x) => x.slug !== post.slug);
 
@@ -40,7 +43,7 @@ const article = {
   publisher: org,
   image: new URL(img.src, site.url).href,
   about: { '@type': 'MedicalTherapy', name: 'Stem cell therapy' },
-  contentLocation: { '@type': 'City', name: clinic.city },
+  contentLocation: (clinic ? [clinic] : locations).map((l) => ({ '@type': 'City', name: l.city })),
 };
 const faq = {
   '@context': 'https://schema.org',
@@ -65,7 +68,7 @@ const faq = {
           <span aria-hidden> / </span>
           <span aria-current="page" class="font-semibold text-ivory">{post.category}</span>
         </nav>
-        <p class="eyebrow eyebrow-dark">{post.category} · {clinic.name}, FL</p>
+        <p class="eyebrow eyebrow-dark">{post.category} · {placeEyebrow}</p>
         <h1 class="h-section mt-5 max-w-4xl">{post.title}</h1>
         <p class="mt-5 text-sm text-mist">
           <time datetime={post.date}>{formatDate(post.date)}</time> · {post.readTime} · By {site.name}
@@ -112,9 +115,9 @@ const faq = {
           }
 
           <section class="mt-14 rounded-2xl bg-navy p-8 text-ivory sm:p-10" data-dark>
-            <h2 class="font-serif text-3xl">Book a consultation in {clinic.city}</h2>
+            <h2 class="font-serif text-3xl">Book a consultation in {placeName}</h2>
             <p class="mt-3 text-mist">
-              Talk with a physician about your goals. {clinic.full}.
+              Talk with a physician about your goals. {placeAddress}.
             </p>
             <div class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a href="/#contact" class="btn btn-gold">Book a Consultation</a>

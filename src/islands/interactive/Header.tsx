@@ -10,7 +10,7 @@ import { MotionRoot } from '../shared/Motion';
 import { ease } from '@/lib/motion/variants';
 
 const linkBase =
-  'group relative whitespace-nowrap py-2 text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 2xl:text-[0.82rem] 2xl:tracking-[0.16em]';
+  'group relative whitespace-nowrap py-2 text-[0.78rem] font-semibold uppercase tracking-[0.1em] transition-colors duration-300 min-[1440px]:tracking-[0.13em] 2xl:text-[0.82rem] 2xl:tracking-[0.16em]';
 const linkCls = (light: boolean) => `${linkBase} ${light ? 'text-ivory' : 'text-ink'}`;
 
 function Underline({ light = false }: { light?: boolean }) {
@@ -186,7 +186,7 @@ export default function Header({ logo, logoLight }: { logo: Photo; logoLight?: P
             />
           </a>
 
-          <nav aria-label="Main" className="hidden items-center gap-5 self-stretch xl:flex 2xl:gap-7 min-[1760px]:gap-9">
+          <nav aria-label="Main" className="hidden items-center gap-3.5 self-stretch min-[1440px]:gap-5 xl:flex 2xl:gap-6 min-[1760px]:gap-7">
             {nav.map((l) =>
               l.children ? (
                 <DropdownItem key={l.label} item={l} onToggle={setMega} light={light} />

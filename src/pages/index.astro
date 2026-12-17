@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from '../components/layout/Footer.astro';
 import PeptideStacks from '../components/PeptideStacks.astro';
 import MiracleSpa from '../components/MiracleSpa.astro';
+import BlogPreview from '../components/BlogPreview.astro';
 import ExploreLinks from '../components/layout/ExploreLinks.astro';
 import { getPhotos } from '../lib/images';
 
@@ -68,6 +69,7 @@ const galleryItems = [
     <Physician client:visible photo={p.doctorPortrait} />
     <Testimonials client:visible />
     <Gallery client:visible items={galleryItems} />
+    <BlogPreview photos={p as any} />
     <Locations client:visible />
     <ExploreLinks />
     <Contact client:visible photo={p.reception} />
